@@ -6,10 +6,17 @@
 const SITE = {
   name: "Sara Fighera",
   brand: "SAFI",
-  role: "Generalist Artist",
-  tagline: "Stylized characters · 3D/2D pipeline ownership",
+  role: "Game Artist · 3D & 2D Generalist",
+  tagline: "I design and build stylized characters, environments and animations for mobile games, taking them from first sketch to game-ready assets in Unity.",
+  // Short facts shown as chips under the tagline. Delete or edit freely.
+  facts: ["Lead Game Artist at Lucky Kat Studios", "5+ years making games", "Based in the Netherlands"],
   about:
-    "I'm a generalist artist focused on stylized characters for games, from concept and 2D illustration to sculpting, texturing and animation. I take characters through the full 3D/2D pipeline and I'm available for freelance work.",
+    "I'm Sara, a game artist who loves taking characters from a rough concept all the way to life in-engine. As Lead Game Artist at Lucky Kat Studios I set the visual direction for new mobile games, lead a small art team and handle the full 3D pipeline: modeling, hand-painted textures, rigging, animation, VFX and shaders in Unity.\nBefore that I animated characters for Unreal Engine 5 games in Italy, and I still keep a traditional practice going with oil painting, pastels and life drawing. I'm available for freelance work.",
+
+  // Optional image shown very faintly over the gradient behind the logo (2560 × 1440 px, JPG/WebP, under ~500 KB).
+  // Put it in images/ and write its path here, e.g. "images/cover.jpg". Leave "" for no cover.
+  cover: "",
+  coverOpacity: 0.12, // 0 = invisible, 1 = fully visible. 0.08–0.18 keeps it subtle.
 
   // >>> PUT YOUR EMAIL HERE (used by the contact form and email button) <<<
   email: "safi.art.studio@gmail.com",

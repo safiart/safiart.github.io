@@ -6,6 +6,13 @@
   // Site text
   document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = SITE[el.dataset.site] || ""; });
   $("#year").textContent = new Date().getFullYear();
+  $("#hero-facts").innerHTML = (SITE.facts || []).map((f) => `<li>${esc(f)}</li>`).join("");
+  if (SITE.cover) {
+    const c = $("#hero-cover");
+    c.style.backgroundImage = `url("${encodeURI(SITE.cover)}")`;
+    c.style.opacity = SITE.coverOpacity ?? 0.12;
+    c.hidden = false;
+  }
   $("#tools").innerHTML = (SITE.tools || []).map((t) => `<li>${esc(t)}</li>`).join("");
   $("#footer-links").innerHTML =
     Object.entries(SITE.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("") +
