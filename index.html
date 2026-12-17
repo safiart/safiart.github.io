@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAFI · Sara Fighera — Generalist Artist</title>
+  <meta name="description" content="Portfolio of Sara Fighera (SAFI), freelance generalist artist: stylized 3D characters, 2D illustration, animation and traditional art.">
+  <meta property="og:title" content="SAFI · Sara Fighera — Generalist Artist">
+  <meta property="og:description" content="Stylized characters · 3D/2D pipeline. Available for freelance work.">
+  <meta property="og:image" content="images/logo.png">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a href="#top" class="nav-brand"><img src="images/logo-white.png" alt="SAFI logo"><span>SAFI</span></a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="btn btn-small">Hire me</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="glow glow-1"></div><div class="glow glow-2"></div>
+      <img class="hero-logo" src="images/logo-white.png" alt="SAFI — chameleon artist mascot">
+      <div class="hero-text">
+        <h1 data-site="name"></h1>
+        <p class="role" data-site="role"></p>
+        <p class="tagline" data-site="tagline"></p>
+        <div class="hero-cta">
+          <a href="#work" class="btn">See my work</a>
+          <a href="#contact" class="btn btn-ghost">Get in contact</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured" class="featured" aria-label="Featured work"></section>
+
+    <section id="work" class="work">
+      <h2>Portfolio</h2>
+      <div class="filters" role="tablist" aria-label="Categories"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-card">
+        <img src="images/logo.png" alt="" class="about-img">
+        <div>
+          <h2>About</h2>
+          <p data-site="about"></p>
+          <ul class="tools" id="tools"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Get in contact</h2>
+      <p class="contact-lead">Have a project in mind? Send me a message and I'll get back to you.</p>
+      <form id="contact-form" class="contact-form" method="POST">
+        <input type="hidden" name="_subject" value="New message from your portfolio site">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_next" id="next-url">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <label>Name<input type="text" name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+        </div>
+        <label>Project type
+          <select name="project_type">
+            <option>3D character</option>
+            <option>2D illustration / concept</option>
+            <option>Animation</option>
+            <option>Game art (other)</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="6" required></textarea></label>
+        <button type="submit" class="btn">Send message</button>
+        <p class="form-alt">Prefer email? <a id="mailto-link" href="#">Write to me directly</a>.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links" id="footer-links"></div>
+    <p>© <span id="year"></span> Sara Fighera · SAFI</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-body">
+      <div class="lb-media" id="lb-media"></div>
+      <div class="lb-info">
+        <h3 id="lb-title"></h3>
+        <span class="lb-cat" id="lb-cat"></span>
+        <p id="lb-desc"></p>
+        <div class="lb-thumbs" id="lb-thumbs"></div>
+      </div>
+    </div>
+    <button class="lb-nav lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
