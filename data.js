@@ -21,8 +21,9 @@ const SITE = {
     // Instagram: "https://instagram.com/your-name",
   },
 
-  // Software chips shown in the About section. CHECK THIS — it's a guess, replace with what you use.
-  tools: ["Blender", "ZBrush", "Substance Painter", "Photoshop", "Unity", "Spine"],
+  // Software chips shown in the About section (from the CV).
+  tools: ["Blender", "Maya", "ZBrush", "Substance Painter", "Photoshop", "Illustrator",
+          "After Effects", "Spine", "Unity (Shader Graph, VFX)", "Unreal Engine 5"],
 };
 
 /* ---------------------------------------------------------
