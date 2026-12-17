@@ -61,20 +61,38 @@
     ...(p.videos || []).map((v) => (typeof v === "string" ? { src: v } : v)),
   ];
 
-  // Tiles
+  // Tiles: image on top, title in a solid bar underneath (never over the artwork).
+  // Very wide or tall pieces are shown whole ("contain") over a soft blurred copy instead of being cropped.
+  // Per project you can force it with thumbFit: "cover" | "contain", and nudge a crop with thumbPosition: "50% 20%".
   const tile = (p, i) => {
     const vids = videosOf(p);
     const thumb = p.thumb || (p.images && p.images[0]) || (vids[0] && vids[0].poster);
+    const fit = p.thumbFit ? ` data-fit="${esc(p.thumbFit)}"` : "";
+    const pos = p.thumbPosition ? ` style="object-position:${esc(p.thumbPosition)}"` : "";
     const media = thumb
-      ? `<img src="${esc(thumb)}" alt="${esc(p.title)}" loading="lazy">`
+      ? `<div class="tile-bg" style="background-image:url('${esc(encodeURI(thumb))}')"></div>
+         <img src="${esc(thumb)}" alt="${esc(p.title)}" loading="lazy"${fit}${pos}>`
       : `<div class="placeholder"><img src="images/logo-white.png" alt=""></div>`;
     return `<button class="tile" data-i="${i}" data-cat="${esc(p.category)}">
-      ${media}${vids.length ? `<span class="play">▶ ${vids.length > 1 ? vids.length + " videos" : "video"}</span>` : ""}
+      <div class="tile-media">${media}${vids.length ? `<span class="play">▶ ${vids.length > 1 ? vids.length + " videos" : "video"}</span>` : ""}</div>
       <div class="caption"><span>${esc(p.category)}</span><h3>${esc(p.title)}</h3></div>
     </button>`;
   };
   $("#grid").innerHTML = PROJECTS.map(tile).join("");
   $("#featured").innerHTML = PROJECTS.map((p, i) => (p.featured ? tile(p, i) : "")).join("");
+
+  // Decide per thumbnail: crop to fill ("cover") or show whole ("contain"), based on how far
+  // the artwork's shape is from the tile's shape. Wide turnarounds and tall paintings get "contain".
+  const fitThumb = (img) => {
+    if (img.dataset.fit || !img.naturalWidth) return;
+    const box = img.parentElement.getBoundingClientRect();
+    const tileRatio = box.width && box.height ? box.width / box.height : 4 / 3;
+    const r = img.naturalWidth / img.naturalHeight;
+    img.dataset.fit = r > tileRatio * 1.45 || r < tileRatio * 0.7 ? "contain" : "cover";
+  };
+  document.querySelectorAll(".tile-media > img").forEach((img) => {
+    if (img.complete) fitThumb(img); else img.addEventListener("load", () => fitThumb(img), { once: true });
+  });
 
   // Filters (only categories that have projects)
   const used = CATEGORIES.filter((c) => PROJECTS.some((p) => p.category === c));
