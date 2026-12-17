@@ -11,6 +11,23 @@
     Object.entries(SITE.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("") +
     `<a href="mailto:${esc(SITE.email)}">Email</a>`;
 
+  // Experience timeline (hidden when EXPERIENCE is missing or empty)
+  const jobs = typeof EXPERIENCE !== "undefined" ? EXPERIENCE : [];
+  if (jobs.length) {
+    $("#timeline").innerHTML = jobs.map((j) => `<li class="job">
+      <div class="job-head">
+        <div><h3>${esc(j.role)}</h3>
+          <p class="job-org"><strong>${esc(j.company)}</strong>${j.location ? ` · ${esc(j.location)}` : ""}</p></div>
+        <span class="job-dates">${esc(j.dates)}</span>
+      </div>
+      ${j.summary ? `<p class="job-summary">${esc(j.summary)}</p>` : ""}
+      ${(j.points || []).length ? `<ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    </li>`).join("");
+  } else {
+    $("#experience").hidden = true;
+    document.querySelector('a[href="#experience"]')?.remove();
+  }
+
   // Contact form → FormSubmit (free, no account). First submission sends a confirmation email to SITE.email.
   const form = $("#contact-form");
   form.action = "https://formsubmit.co/" + SITE.email.trim();

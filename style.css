@@ -130,6 +130,34 @@ section { padding: 5rem 1.5rem; max-width: var(--max); margin: 0 auto; }
 .tools { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
 .tools li { background: var(--card); padding: .35rem .9rem; border-radius: 999px; font-size: .9rem; }
 
+/* Experience */
+.experience { max-width: 900px; }
+.timeline { list-style: none; position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ""; position: absolute; left: .45rem; top: .5rem; bottom: .5rem; width: 2px;
+  background: linear-gradient(var(--magenta), var(--purple), var(--teal));
+}
+.job {
+  position: relative; background: var(--bg-2); border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius); padding: 1.4rem 1.6rem; margin-bottom: 1.2rem;
+}
+.job::before {
+  content: ""; position: absolute; left: -1.95rem; top: 1.7rem; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--magenta);
+}
+.job:first-child::before { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 12px rgba(111,227,209,.6); }
+.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.job h3 { font-size: 1.35rem; line-height: 1.2; }
+.job-org { color: var(--muted); font-size: .95rem; }
+.job-org strong { color: #f07ccf; font-weight: 600; }
+.job-dates {
+  color: var(--teal); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+}
+.job-summary { color: var(--muted); margin-top: .7rem; }
+.job ul { margin: .7rem 0 0 1.1rem; color: var(--muted); }
+.job ul li { margin-top: .25rem; }
+.job ul li::marker { color: var(--magenta); }
+
 /* Contact */
 .contact { max-width: 760px; }
 .contact-lead { color: var(--muted); margin: -0.8rem 0 2rem; }

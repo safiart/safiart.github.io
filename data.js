@@ -25,6 +25,52 @@ const SITE = {
   tools: ["Blender", "ZBrush", "Substance Painter", "Photoshop", "Unity", "Spine"],
 };
 
+/* ---------------------------------------------------------
+   WORK EXPERIENCE (newest first) — shown in the Experience section.
+   "summary" and "points" are both optional; delete the whole
+   EXPERIENCE list (or leave it empty) to hide the section.
+   --------------------------------------------------------- */
+const EXPERIENCE = [
+  { role: "Lead Game Artist", company: "Lucky Kat Studios", location: "The Hague, Netherlands",
+    dates: "Jun 2026 – Present",
+    points: [
+      "Lead visual direction and art production for mobile games",
+      "Create visual mockups and establish the artistic direction for new game concepts",
+      "Handle the full 3D production pipeline, from concept to Unity implementation",
+      "Manage a small team of artists, planning tasks, setting realistic timelines, and ensuring deadlines are met",
+      "Review artwork and provide feedback to maintain visual consistency and quality",
+      "Act as the bridge between the Art and Development teams, ensuring smooth communication and implementation",
+      "Participate in the Ideation Group, proposing new game concepts, mechanics, and visual ideas to Producers",
+    ] },
+  { role: "Senior Artist", company: "Lucky Kat Studios", location: "The Hague, Netherlands",
+    dates: "Oct 2023 – Jan 2026",
+    points: [
+      "Mentorship: guidance and mentorship for junior 3D artists, supporting their skill development and project execution",
+      "3D modeling: complex, high-quality 3D models for various projects",
+      "Quality control: reviewing and critiquing junior artists' work to keep quality and consistency across projects",
+      "Pipeline optimization: working with the technical team to make the 3D art pipeline more efficient",
+      "Quality assurance: making sure all 3D assets meet high quality standards and are optimized for their intended use",
+      "Collaboration and feedback: fostering a positive, open working environment within the art team and across departments",
+      "Artistic innovation: encouraging creative experimentation to push the boundaries of visual storytelling",
+    ] },
+  { role: "Game Artist", company: "Lucky Kat Studios", location: "The Hague, Netherlands",
+    dates: "Oct 2022 – Oct 2023",
+    points: [
+      "3D production pipeline from concept to final implementation",
+      "Following the Art Lead's direction and bringing the mockups to life",
+      "Stylized characters, environments, and props",
+      "Creation of VFX and shaders",
+      "Creation of UI elements, icons, and other 2D game assets",
+      "Optimization of assets for mobile platforms",
+    ] },
+  { role: "Animator", company: "Leaf Games Studios", location: "Rome, Italy",
+    dates: "Oct 2021 – Jun 2022",
+    summary: "In-game animations for Seven Sins, a horror game in Unreal Engine 5." },
+  { role: "Character Artist / Animator", company: "Red 32 team", location: "Venice, Italy",
+    dates: "Jan 2021 – Sep 2021",
+    summary: "Modeled, textured and animated realistic characters for Eleven Years Ago, a puzzle game released in Unreal Engine 5, which won the Video Game Student Awards 2022 (IT). Created and animated characters for RedRum, an arcade game presented at Milan Games Week." },
+];
+
 /* Category filter buttons, in order. "All" is added automatically. */
 const CATEGORIES = [
   "3D Characters",

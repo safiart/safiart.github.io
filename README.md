@@ -20,6 +20,7 @@ Tip: if your username isn't brand-friendly, you can create a new free account na
 - `tools`: replace the list with the software you actually use.
 - `about`: check the text and rewrite it in your own words.
 - `PROJECTS`: check that each project sits in the right category, and add descriptions.
+- `EXPERIENCE`: your work history, newest first. Empty the list to hide the Experience section.
 
 ## Adding artwork
 
