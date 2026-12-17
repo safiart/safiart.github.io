@@ -191,7 +191,10 @@ const PROJECTS = [
   /* ---------- Animation ---------- */
   { title: "Cosmocadia Game Animations", category: "Animation",
     description: "Some of the (many) animations I made for the Cosmocadia mobile game relaunch.\nAll characters were modeled, textured, rigged and animated by me. I added extra physics bones for bounce and follow-through in-game.",
-    videos: [{ src: "images/projects/cosmocadia-animations-01.mp4", poster: "images/projects/cosmocadia-animations-01-poster.jpg" },
+    thumb: "images/projects/cosmocadia-animations-01-poster.jpg",
+    videos: [{ src: "images/projects/cosmocadia-animations-03.mp4" },
+             { src: "images/projects/cosmocadia-animations-04.mp4" },
+             { src: "images/projects/cosmocadia-animations-05.mp4" },
              { src: "images/projects/cosmocadia-animations-02.mp4", poster: "images/projects/cosmocadia-animations-02-poster.jpg" }] },
   { title: "SaRAH!", category: "Animation",
     description: "An animation made to a funny audio clip I found on Instagram. I had fun with the acting and her facial expressions (please don't mind my face in the top-left corner!). Unmute for sound.",
