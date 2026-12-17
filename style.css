@@ -61,14 +61,19 @@ section { padding: 5rem 1.5rem; max-width: var(--max); margin: 0 auto; }
   background: radial-gradient(ellipse at 30% 50%, #263a66 0%, var(--bg-2) 45%, var(--bg) 80%);
   overflow: hidden;
 }
-/* Optional faint cover image (SITE.cover in data.js), on top of the gradient, under the glows */
-.hero-cover {
-  position: absolute; inset: 0; pointer-events: none;
-  background: center / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
-          mask-image: linear-gradient(to bottom, #000 65%, transparent);
+/* Faint diagonal logo pattern (SITE.patternOpacity in data.js), on top of the gradient, under the glows */
+.hero-pattern {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0;
+  transition: opacity .8s;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+          mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
-.hero-cover[hidden] { display: none; }
+.hero-pattern::before {
+  content: ""; position: absolute; inset: -60%;
+  background-image: var(--pattern, none); background-size: 220px 220px;
+  transform: rotate(-24deg);
+}
+.hero-pattern[hidden] { display: none; }
 .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; pointer-events: none; }
 .glow-1 { width: 420px; height: 420px; background: var(--magenta); top: -120px; left: -120px; }
 .glow-2 { width: 380px; height: 380px; background: var(--purple); bottom: -140px; right: -80px; }

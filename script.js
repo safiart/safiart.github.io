@@ -7,11 +7,25 @@
   document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = SITE[el.dataset.site] || ""; });
   $("#year").textContent = new Date().getFullYear();
   $("#hero-facts").innerHTML = (SITE.facts || []).map((f) => `<li>${esc(f)}</li>`).join("");
-  if (SITE.cover) {
-    const c = $("#hero-cover");
-    c.style.backgroundImage = `url("${encodeURI(SITE.cover)}")`;
-    c.style.opacity = SITE.coverOpacity ?? 0.12;
-    c.hidden = false;
+  // Faint diagonal logo pattern behind the hero: draw one tile (two staggered logos) and repeat it.
+  const pattern = $("#hero-pattern");
+  const patternOpacity = SITE.patternOpacity ?? 0.04;
+  if (patternOpacity > 0) {
+    const logo = new Image();
+    logo.onload = () => {
+      const tile = 220, w = 56, h = (w * logo.naturalHeight) / logo.naturalWidth, dpr = 2;
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = tile * dpr;
+      const g = cv.getContext("2d");
+      g.scale(dpr, dpr);
+      g.drawImage(logo, 27, 22, w, h);
+      g.drawImage(logo, 27 + tile / 2, 22 + tile / 2, w, h);
+      pattern.style.setProperty("--pattern", `url(${cv.toDataURL()})`);
+      pattern.style.opacity = patternOpacity;
+    };
+    logo.src = "images/logo-white.png";
+  } else {
+    pattern.hidden = true;
   }
   $("#tools").innerHTML = (SITE.tools || []).map((t) => `<li>${esc(t)}</li>`).join("");
   $("#footer-links").innerHTML =
