@@ -99,19 +99,24 @@
     <p>© <span id="year"></span> Sara Fighera · SAFI</p>
   </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lb-close" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" aria-label="Previous">‹</button>
-    <div class="lb-body">
-      <div class="lb-media" id="lb-media"></div>
-      <div class="lb-info">
-        <h3 id="lb-title"></h3>
-        <span class="lb-cat" id="lb-cat"></span>
-        <p id="lb-desc"></p>
-        <div class="lb-thumbs" id="lb-thumbs"></div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-scroll" id="lb-scroll" tabindex="-1">
+      <div class="lb-layout">
+        <div class="lb-stack" id="lb-stack"></div>
+        <aside class="lb-info">
+          <span class="lb-cat" id="lb-cat"></span>
+          <h3 id="lb-title"></h3>
+          <p id="lb-desc"></p>
+          <div class="lb-browse">
+            <span id="lb-count"></span>
+            <span class="lb-hint">← → to switch project · Esc to close</span>
+          </div>
+        </aside>
       </div>
     </div>
-    <button class="lb-nav lb-next" aria-label="Next">›</button>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" aria-label="Previous project"><span>‹</span><small id="lb-prev-title"></small></button>
+    <button class="lb-nav lb-next" aria-label="Next project"><span>›</span><small id="lb-next-title"></small></button>
   </div>
 
   <script src="data.js"></script>

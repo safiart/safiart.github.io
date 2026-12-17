@@ -67,39 +67,58 @@
       t.classList.toggle("hide", b.dataset.cat !== "All" && t.dataset.cat !== b.dataset.cat));
   });
 
-  // Lightbox
+  // Project viewer (ArtStation-style): all of a project's media stacked vertically,
+  // side arrows / ← → keys switch to the previous or next project.
   const lb = $("#lightbox");
-  let cur = 0, img = 0;
+  const scroller = $("#lb-scroll");
+  let cur = 0;
+  // Browse order = the tiles currently shown in the grid (respects the active filter).
   const visible = () => [...document.querySelectorAll("#grid .tile:not(.hide)")].map((t) => +t.dataset.i);
 
-  const mediaFor = (p, k) => {
-    const imgs = (p.images || []).map((src) => ({ src }));
-    const vids = videosOf(p).map((v) => ({ video: v.src, poster: v.poster }));
+  const mediaHtml = (p) => {
+    const imgs = (p.images || []).map((src) => `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`);
+    const vids = videosOf(p).map((v) => /\.mp4($|\?)/i.test(v.src)
+      ? `<video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} controls loop muted playsinline preload="metadata"></video>`
+      : `<div class="lb-embed"><iframe src="${esc(v.src)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>`);
     const items = p.videoFirst ? [...vids, ...imgs] : [...imgs, ...vids];
-    if (!items.length) return { html: `<div class="placeholder-big">Images coming soon</div>`, items };
-    const it = items[Math.min(k, items.length - 1)];
-    if (it.video) {
-      return { items, html: /\.mp4($|\?)/i.test(it.video)
-        ? `<video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} controls autoplay loop muted playsinline></video>`
-        : `<iframe src="${esc(it.video)}" allow="autoplay; fullscreen" allowfullscreen></iframe>` };
-    }
-    return { items, html: `<img src="${esc(it.src)}" alt="${esc(p.title)}">` };
+    return items.length ? items.join("") : `<div class="placeholder-big">Images coming soon</div>`;
+  };
+
+  // Videos play while on screen and pause when scrolled away (saves data on phones).
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
+  }), { root: scroller, threshold: 0.4 }) : null;
+
+  const neighbours = () => {
+    const v = visible(); const pos = v.indexOf(cur);
+    if (pos < 0 || v.length < 2) return [null, null];
+    return [v[(pos - 1 + v.length) % v.length], v[(pos + 1) % v.length]];
   };
 
   const render = () => {
     const p = PROJECTS[cur];
-    const { html, items } = mediaFor(p, img);
-    $("#lb-media").innerHTML = html;
+    if (io) io.disconnect();
+    $("#lb-stack").innerHTML = mediaHtml(p);
     $("#lb-title").textContent = p.title;
     $("#lb-cat").textContent = p.category;
     $("#lb-desc").textContent = p.description || "";
-    $("#lb-thumbs").innerHTML = items.length > 1
-      ? items.map((it, k) => `<img src="${esc(it.src || it.poster || "images/logo-white.png")}" data-k="${k}" class="${k === img ? "active" : ""}${it.video ? " is-video" : ""}" alt="${it.video ? "Video" : ""}">`).join("")
-      : "";
+    const v = visible(), pos = v.indexOf(cur);
+    $("#lb-count").textContent = pos >= 0 ? `Project ${pos + 1} of ${v.length}` : "";
+    const [prev, next] = neighbours();
+    $(".lb-prev").hidden = prev === null; $(".lb-next").hidden = next === null;
+    $("#lb-prev-title").textContent = prev !== null ? PROJECTS[prev].title : "";
+    $("#lb-next-title").textContent = next !== null ? PROJECTS[next].title : "";
+    if (io) $("#lb-stack").querySelectorAll("video").forEach((el) => io.observe(el));
+    scroller.scrollTop = 0;
   };
-  const open = (i) => { cur = i; img = 0; render(); lb.hidden = false; document.body.style.overflow = "hidden"; };
-  const close = () => { lb.hidden = true; $("#lb-media").innerHTML = ""; document.body.style.overflow = ""; };
-  const step = (d) => { const v = visible(); const pos = v.indexOf(cur); cur = v[(pos + d + v.length) % v.length] ?? cur; img = 0; render(); };
+  const open = (i) => {
+    cur = i; render(); lb.hidden = false; document.body.style.overflow = "hidden";
+    scroller.focus({ preventScroll: true });
+  };
+  const close = () => {
+    lb.hidden = true; if (io) io.disconnect(); $("#lb-stack").innerHTML = ""; document.body.style.overflow = "";
+  };
+  const step = (d) => { const n = neighbours()[d < 0 ? 0 : 1]; if (n !== null) { cur = n; render(); } };
 
   document.addEventListener("click", (e) => {
     const t = e.target.closest(".tile"); if (t) open(+t.dataset.i);
@@ -107,12 +126,12 @@
   $(".lb-close").onclick = close;
   $(".lb-prev").onclick = () => step(-1);
   $(".lb-next").onclick = () => step(1);
-  $("#lb-thumbs").onclick = (e) => { if (e.target.dataset.k) { img = +e.target.dataset.k; render(); } };
-  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  // Clicking the empty dark space around the artwork closes the viewer.
+  scroller.addEventListener("click", (e) => { if (e.target === scroller || e.target.classList.contains("lb-layout")) close(); });
   document.addEventListener("keydown", (e) => {
     if (lb.hidden) return;
     if (e.key === "Escape") close();
-    if (e.key === "ArrowRight") step(1);
-    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
 })();
