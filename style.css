@@ -197,6 +197,8 @@ section { padding: 5rem 1.5rem; max-width: var(--max); margin: 0 auto; }
 .lb-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: 1.2rem; }
 .lb-thumbs img { aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: .55; }
 .lb-thumbs img.active, .lb-thumbs img:hover { opacity: 1; }
+.lb-thumbs img.is-video { outline: 2px solid var(--magenta); outline-offset: -2px; }
+.lb-info p { white-space: pre-line; }
 .lb-close, .lb-nav {
   position: absolute; background: none; border: 0; color: #fff; cursor: pointer; font-size: 2.6rem; line-height: 1;
 }

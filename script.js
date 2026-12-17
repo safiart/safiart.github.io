@@ -34,14 +34,21 @@
   $("#next-url").value = new URL("thanks.html", location.href).href;
   $("#mailto-link").href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Project enquiry");
 
+  // A project's videos: "videos" is a list of { src, poster }; the older single "video" link still works.
+  const videosOf = (p) => [
+    ...(p.video ? [{ src: p.video }] : []),
+    ...(p.videos || []).map((v) => (typeof v === "string" ? { src: v } : v)),
+  ];
+
   // Tiles
   const tile = (p, i) => {
-    const thumb = p.images && p.images[0];
+    const vids = videosOf(p);
+    const thumb = p.thumb || (p.images && p.images[0]) || (vids[0] && vids[0].poster);
     const media = thumb
       ? `<img src="${esc(thumb)}" alt="${esc(p.title)}" loading="lazy">`
       : `<div class="placeholder"><img src="images/logo-white.png" alt=""></div>`;
     return `<button class="tile" data-i="${i}" data-cat="${esc(p.category)}">
-      ${media}${p.video ? '<span class="play">▶ video</span>' : ""}
+      ${media}${vids.length ? `<span class="play">▶ ${vids.length > 1 ? vids.length + " videos" : "video"}</span>` : ""}
       <div class="caption"><span>${esc(p.category)}</span><h3>${esc(p.title)}</h3></div>
     </button>`;
   };
@@ -66,12 +73,14 @@
   const visible = () => [...document.querySelectorAll("#grid .tile:not(.hide)")].map((t) => +t.dataset.i);
 
   const mediaFor = (p, k) => {
-    const items = [...(p.video ? [{ video: p.video }] : []), ...(p.images || []).map((src) => ({ src }))];
+    const imgs = (p.images || []).map((src) => ({ src }));
+    const vids = videosOf(p).map((v) => ({ video: v.src, poster: v.poster }));
+    const items = p.videoFirst ? [...vids, ...imgs] : [...imgs, ...vids];
     if (!items.length) return { html: `<div class="placeholder-big">Images coming soon</div>`, items };
     const it = items[Math.min(k, items.length - 1)];
     if (it.video) {
       return { items, html: /\.mp4($|\?)/i.test(it.video)
-        ? `<video src="${esc(it.video)}" controls autoplay loop muted playsinline></video>`
+        ? `<video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} controls autoplay loop muted playsinline></video>`
         : `<iframe src="${esc(it.video)}" allow="autoplay; fullscreen" allowfullscreen></iframe>` };
     }
     return { items, html: `<img src="${esc(it.src)}" alt="${esc(p.title)}">` };
@@ -85,7 +94,7 @@
     $("#lb-cat").textContent = p.category;
     $("#lb-desc").textContent = p.description || "";
     $("#lb-thumbs").innerHTML = items.length > 1
-      ? items.map((it, k) => `<img src="${esc(it.src || "images/logo-white.png")}" data-k="${k}" class="${k === img ? "active" : ""}" alt="">`).join("")
+      ? items.map((it, k) => `<img src="${esc(it.src || it.poster || "images/logo-white.png")}" data-k="${k}" class="${k === img ? "active" : ""}${it.video ? " is-video" : ""}" alt="${it.video ? "Video" : ""}">`).join("")
       : "";
   };
   const open = (i) => { cur = i; img = 0; render(); lb.hidden = false; document.body.style.overflow = "hidden"; };

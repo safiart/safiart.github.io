@@ -27,9 +27,10 @@ Tip: if your username isn't brand-friendly, you can create a new free account na
 1. Export images as **JPG, about 1600–2400px on the long side, under ~500 KB each**. Big PNGs make the site slow.
 2. Put them in `images/projects/`. Use simple names with no spaces, e.g. `king-of-light-1.jpg`.
 3. List them in the project's `images` array in `data.js`. The first image is the thumbnail.
-4. For animations, upload the video to YouTube (unlisted is fine) and paste the **embed** link
-   (`https://www.youtube.com/embed/VIDEO_ID`) into `video`. A short `.mp4` in `images/projects/` also works.
-5. Upload the changed files to GitHub again (Add file → Upload files). The site updates within a minute or two.
+4. For animations, put the `.mp4` (and a still image to show before it plays) in `images/projects/` and list them in
+   `videos`, e.g. `videos: [{ src: "images/projects/x.mp4", poster: "images/projects/x-poster.jpg" }]`.
+   Keep each video under ~20 MB. A YouTube **embed** link (`https://www.youtube.com/embed/VIDEO_ID`) also works as `src`.
+5. Upload the changed files to GitHub again (Add file → Upload files), or ask Claude to push them. The site updates within a minute or two.
 
 ## Contact form
 
