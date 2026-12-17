@@ -12,7 +12,7 @@ const SITE = {
     "I'm a generalist artist focused on stylized characters for games, from concept and 2D illustration to sculpting, texturing and animation. I take characters through the full 3D/2D pipeline and I'm available for freelance work.",
 
   // >>> PUT YOUR EMAIL HERE (used by the contact form and email button) <<<
-  email: "YOUR_EMAIL@example.com",
+  email: "safi.art.studio@gmail.com",
 
   // Links shown in the footer / contact section. Delete any line you don't use.
   links: {
